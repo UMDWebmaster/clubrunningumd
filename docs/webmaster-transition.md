@@ -1,5 +1,5 @@
 # Webmaster transition guide
-
+Spencer Anthony1
 Reviewed December 10, 2026 against commit `92b9930` on `master`.
 
 This guide covers the repository, routine updates, external services, release checks, and the access that must transfer to the next webmaster. It describes the checked-in implementation; production account settings and service availability were not verified. Start here, then use the [repository README](../README.md) and folder guides for implementation details.
