@@ -2,6 +2,8 @@
 
 Source for the University of Maryland Club Running website: a single-page React app (Create React App) with a Firebase backend for the blog, photo archive, and a small amount of live-editable content.
 
+**Incoming webmaster:** start with the [webmaster transition guide](docs/webmaster-transition.md) for account handoff, routine updates, deployment checks, troubleshooting, and known gaps.
+
 > **Where do I go?** Each major folder has its own `README.md`. Start with the map below, then open the README of the folder you're working in.
 
 ## Repo map
