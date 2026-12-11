@@ -11,8 +11,8 @@ export default function Records() {
   // States for filters and sorting
   const [selectedSorting, setSelectedSorting] = useState("default");
   const [searchVal, setSearchVal] = useState("");
-  const [seasonVal, setSeasonVal] = useState("all");
-  const [genderVal, setGenderVal] = useState("all");
+  const [seasonVal, setSeasonVal] = useState("none");
+  const [genderVal, setGenderVal] = useState("none");
 
   // Sorting RecordsList based on selectedSorting value
   RecordsList.sort((a, b) => a.season - b.season);
@@ -50,8 +50,8 @@ export default function Records() {
         item.athlete.toLowerCase().includes(searchVal.toLowerCase()) ||
         item.event.toLowerCase().includes(searchVal.toLowerCase()) ||
         item.meet.toLowerCase().includes(searchVal.toLowerCase())) &&
-      (seasonVal === "all" || seasonVal === item.season) &&
-      (genderVal === "all" || genderVal === item.gender)
+      (seasonVal === "none" || seasonVal === item.season) &&
+      (genderVal === "none" || genderVal === item.gender)
   );
 
   return (
@@ -85,7 +85,7 @@ export default function Records() {
                   onChange={(e) => setSeasonVal(e.target.value)}
                   className="rounded-xl border-2 border-black bg-white px-3 py-2 text-base font-medium text-neutral-800 shadow-[4px_4px_0_rgba(17,20,24,0.12)] focus:border-[#d62828] focus:outline-none focus:ring-2 focus:ring-[#f6a622]/40"
                 >
-                  <option value="all">All Seasons</option>
+                  <option value="none">--No Selection--</option>
                   <option value="Indoor">Indoor</option>
                   <option value="Outdoor">Outdoor</option>
                   <option value="Cross Country">Cross Country</option>
@@ -100,7 +100,7 @@ export default function Records() {
                   onChange={(e) => setGenderVal(e.target.value)}
                   className="rounded-xl border-2 border-black bg-white px-3 py-2 text-base font-medium text-neutral-800 shadow-[4px_4px_0_rgba(17,20,24,0.12)] focus:border-[#d62828] focus:outline-none focus:ring-2 focus:ring-[#f6a622]/40"
                 >
-                  <option value="all">All Athletes</option>
+                  <option value="none">--No Selection--</option>
                   <option value="M">Men</option>
                   <option value="F">Women</option>
                 </select>
@@ -135,7 +135,7 @@ export default function Records() {
               </label>
             </div>
 
-            {seasonVal === "all" || genderVal === "all" ? (
+            {seasonVal === "none" || genderVal === "none" ? (
               <p className="mt-6 text-sm text-neutral-500">
                 Select both a season and gender to view the full records table.
               </p>
@@ -144,7 +144,7 @@ export default function Records() {
         </section>
 
         <section className="page-section">
-          {seasonVal !== "all" && genderVal !== "all" ? (
+          {seasonVal !== "none" && genderVal !== "none" ? (
             <div className="table-wrapper">
               <table className="modern-table">
                 <thead>
