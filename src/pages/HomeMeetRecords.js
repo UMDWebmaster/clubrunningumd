@@ -8,7 +8,7 @@ export default function HomeMeetRecords() {
 
   const [selectedSorting, setSelectedSorting] = useState("default");
   const [searchVal, setSearchVal] = useState("");
-  const [genderVal, setGenderVal] = useState("all");
+  const [genderVal, setGenderVal] = useState("none");
 
   const sortedRecords = useMemo(() => {
     const clone = [...RecordsList];
@@ -34,7 +34,7 @@ export default function HomeMeetRecords() {
 
   const filteredRecords = sortedRecords.filter(
     (item) =>
-      (genderVal === "all" || genderVal === item.gender) &&
+      (genderVal === "none" || genderVal === item.gender) &&
       (searchVal === "" ||
         item.athlete.toLowerCase().includes(searchVal.toLowerCase()) ||
         item.event.toLowerCase().includes(searchVal.toLowerCase()) ||
@@ -61,14 +61,14 @@ export default function HomeMeetRecords() {
         <section className="page-section">
           <div className="page-card">
             <div className="page-grid two">
-              <label className="flex flex-col gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-neutral-500">
+              <label className="flex flex-col gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-neutral-600">
                 Gender
                 <select
                   value={genderVal}
                   onChange={(e) => setGenderVal(e.target.value)}
-                  className="rounded-lg border border-[rgba(29,27,41,0.12)] bg-white px-3 py-2 text-base font-medium text-neutral-800 shadow-sm focus:border-[#d62828] focus:outline-none focus:ring-2 focus:ring-[#f6a622]/40"
+                  className="rounded-xl border-2 border-black bg-white px-3 py-2 text-base font-medium text-neutral-900 shadow-[4px_4px_0_rgba(17,20,24,0.12)] focus:border-[#d62828] focus:outline-none focus:ring-2 focus:ring-[#f6a622]/40"
                 >
-                  <option value="all">All</option>
+                  <option value="none">--No Selection--</option>
                   <option value="M">Men</option>
                   <option value="F">Women</option>
                 </select>
@@ -85,12 +85,12 @@ export default function HomeMeetRecords() {
                 />
               </label>
 
-              <label className="flex flex-col gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-neutral-500">
+              <label className="flex flex-col gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-neutral-600">
                 Sort By
                 <select
                   value={selectedSorting}
                   onChange={(e) => setSelectedSorting(e.target.value)}
-                  className="rounded-lg border border-[rgba(29,27,41,0.12)] bg-white px-3 py-2 text-base font-medium text-neutral-800 shadow-sm focus:border-[#d62828] focus:outline-none focus:ring-2 focus:ring-[#f6a622]/40"
+                  className="rounded-xl border-2 border-black bg-white px-3 py-2 text-base font-medium text-neutral-900 shadow-[4px_4px_0_rgba(17,20,24,0.12)] focus:border-[#d62828] focus:outline-none focus:ring-2 focus:ring-[#f6a622]/40"
                 >
                   <option value="default">Featured</option>
                   <option value="time_slowest">Time (increasing)</option>
