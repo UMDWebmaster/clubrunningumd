@@ -2,7 +2,7 @@ import dab from "../Pictures/calPhoto.JPG";
 
 export default function Calendar() {
   return (
-    <div className="page-shell">
+    <div className="page-shell width-stretch overflow-hidden">
       <div className="page-hero">
         <img
           src={dab}

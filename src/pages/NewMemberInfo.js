@@ -15,12 +15,12 @@ import joinusCostChart from "../Pictures/joinus-cost-chart.png";
 
 export default function NewMemberInfo() {
   return (
-    <div className="page-shell">
-      <div className="page-hero">
+    <div className="page-shell width-stretch overflow-hidden">
+      <div className="page-hero min-w-0 max-w-full">
         <img
           src={natsPic}
           alt="Maryland Club Running team gathered on the track"
-          className="page-hero-image contain"
+          className="page-hero-image contain max-w-full max-h-full h-auto block"
         />
       </div>
 

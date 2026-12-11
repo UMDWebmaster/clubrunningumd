@@ -24,7 +24,7 @@ function EmailArchive() {
   }, []);
 
   return (
-    <div className="page-shell">
+    <div className="page-shell width-stretch overflow-hidden">
       <div className="page-hero">
         <img
           src={EvanFlag}

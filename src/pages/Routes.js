@@ -62,7 +62,7 @@ export default function Routes() {
   );
 
   return (
-    <div className="page-shell">
+    <div className="page-shell width-stretch overflow-hidden">
       <div className="page-hero">
         <img
           src={sohanPic}

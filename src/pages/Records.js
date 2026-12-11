@@ -55,7 +55,7 @@ export default function Records() {
   );
 
   return (
-    <div className="page-shell records-page">
+    <div className="page-shell records-page width-stretch overflow-hidden">
       <div className="page-hero">
         <img
           src={fredHalfPic}
