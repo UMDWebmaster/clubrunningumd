@@ -14,10 +14,7 @@ export default function ProfilePage() {
     const loadProfile = async () => {
       setLoading(true);
       try {
-        const [profileData, postData] = await Promise.all([
-          fetchProfileBySlug(slug),
-          fetchPostsForProfile(slug),
-        ]);
+        const profileData = await fetchProfileBySlug(slug);
         if (!profileData) {
           setError("That profile hasn’t been published yet.");
           setProfile(null);
@@ -25,7 +22,7 @@ export default function ProfilePage() {
           return;
         }
         setProfile(profileData);
-        setPosts(postData);
+        setPosts(await fetchPostsForProfile(profileData));
         setError(null);
       } catch (err) {
         setError("We couldn’t load that profile right now.");
@@ -131,7 +128,7 @@ export default function ProfilePage() {
             {profile.socials && (
               <div className="flex flex-wrap gap-3">
                 {Object.entries(profile.socials).map(([network, url]) =>
-                  url ? (
+                  /^https?:\/\//.test(url || "") ? (
                     <a
                       key={network}
                       href={url}
@@ -149,7 +146,7 @@ export default function ProfilePage() {
 
           <div className="page-card space-y-6">
             <h2 className="text-2xl font-semibold text-neutral-50">
-              Latest Posts
+              Posts
             </h2>
             {posts.length === 0 ? (
               <p className="text-neutral-400">

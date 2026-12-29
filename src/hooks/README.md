@@ -4,11 +4,13 @@
 
 ## `useFirebaseAuth.js`
 ```js
-const { user, loading, error, signIn, signOut } = useFirebaseAuth();
+const { user, account, loading, canDraft, canPublish, canEditAll, isAdmin, signIn, signOut } = useFirebaseAuth();
 ```
-- Subscribes to `onAuthStateChanged`. `user` is the Firebase user or `null`.
-- `signIn(email, password)` uses email/password auth. It sets `error` and rethrows on failure.
-- Used by `pages/Blog.js` to gate the editor.
+- `user` is the Firebase user or `null`. `account` is their `users/{uid}` document: `{ uid, displayName, role }`.
+- `signIn(login, password)` takes an email, or a username from the old WordPress blog. It tries Firebase first, then `/api/login`, and throws on failure. Show errors with `authMessage(err)`.
+- `register`, `resetPassword`, `rename`, `resendVerification` and `refreshVerification` cover the rest of the account pages.
+- The `can…` flags only decide what to show. `firestore.rules` is what enforces them.
+- Used by the blog pages and `pages/Login.js`. See [`docs/blog.md`](../../docs/blog.md).
 
 ## `useRoutePreview.js`
 Turns a GPX file into an SVG path for `components/RouteCard.js`.

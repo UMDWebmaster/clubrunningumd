@@ -6,7 +6,7 @@ Reusable components used by pages. [← Back to repo README](../../README.md)
 
 | Component | Used by | What it does |
 | --- | --- | --- |
-| `Header.js` | `App.js` (every page) | Top nav. Desktop: Headless UI `Tab` bar with dropdowns (Races, Training, About). Mobile (≤ 970px): title + hamburger menu. Highlights the active tab by matching `location.pathname`. **Links are listed twice** — once for desktop, once for mobile — so update both. Styles: `CSS/Header.css`, `CSS/umd-fonts.css`. |
+| `Header.js` | `App.js` (every page) | Top nav. Desktop: Headless UI `Tab` bar with dropdowns (Races, Training, About). Mobile (≤ 1120px): title + hamburger menu. Highlights the active tab by matching `location.pathname`. **Links are listed twice** — once for desktop, once for mobile — so update both. Styles: `CSS/Header.css`, `CSS/umd-fonts.css`. |
 | `Footer.js` | `App.js` (every page) | Contact email and social icons (Facebook, Twitter, Instagram, email, Strava). Styles: `CSS/footer.css`. |
 | `HeroMosaic.js` | `pages/Home.js` | Grid of photo tiles. Props: `images` (URLs or `{src, alt}`), `tileCount`, `startIndex`, `maxTiles` (48), `loading`, `className`. Cycles through a 12-tile layout pattern; tile styles in `CSS/Home.css`. |
 | `GoogleCalendarEvents.js` | `pages/Home.js` | Fetches upcoming events from the Google Calendar API. Props: `calendarId`, `apiKey`, `maxResults`. Has loading / error / empty states. |

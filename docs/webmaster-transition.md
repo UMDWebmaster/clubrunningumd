@@ -173,7 +173,7 @@ The stored shape is `{ date, raceName, links: [url] }` under a generated key at 
 
 ## 6. Change layout or add a page
 
-Create the page in `src/pages/`, register it in `src/App.js`, then update **both** desktop and mobile link lists in `src/components/Header.js`. The menu changes at 970px. Preserve older URLs when replacing pages.
+Create the page in `src/pages/`, register it in `src/App.js`, then update **both** desktop and mobile link lists in `src/components/Header.js`. The menu changes at 1120px. Preserve older URLs when replacing pages.
 
 Use `src/App.css` for shared layout and `src/CSS/` for page rules. Imported CSS is global; generic selectors such as `table`, `label` or `.container` can affect other pages. Prefer page-prefixed classes. Tailwind scans `.html` and `.js` under `src`, not `.ts`/`.tsx`. `src/App.css` supplies the imported Tailwind styles; `src/index.css` is not currently imported by `index.js`.
 
@@ -224,7 +224,7 @@ For a code regression, use the host's previous successful deployment if supporte
 These are findings to carry forward, not changes made during this documentation task.
 
 1. **Ownership/deployment knowledge is incomplete.** Host, DNS, renewal/billing, deploy branch and external publishing details need the outgoing webmaster's confirmation.
-2. **Firebase operations are not reproducible from Git.** Security rules, composite indexes, account provisioning and backup settings are absent. Review live rules; authenticated UI and hostname checks are not authorization policies.
+2. **Firebase operations are not reproducible from Git.** Firestore/Storage rules and indexes for the blog are versioned (see [`blog.md`](blog.md)); Realtime Database rules and backup settings are absent. Review live rules; authenticated UI and hostname checks are not authorization policies.
 3. **Content is duplicated.** Officer names and practice details appear in multiple places. Signup uses a different Forms shortlink in Join Us than on `/signup`; confirm whether both target the intended form. Join Us still says Fall 2026 training is not finalized, while Workouts already links a Fall 2026 plan. Hosted meet pages still show 2026 details.
 4. **Performance needs attention.** Several imported images exceed 10 MB. Compressing the used images would reduce page downloads; unused assets also enlarge the repository.
 5. **Router cleanup remains.** Duplicate `/routes`, overlapping `/records/:season` and `/records/:gender`, and multiple wildcard routes exist. Records does not read URL parameters. Footer text links to `/contact`, which has no dedicated page.

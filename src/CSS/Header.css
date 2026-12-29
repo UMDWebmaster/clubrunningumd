@@ -166,7 +166,7 @@ div.scrollmenu a:hover {
 }
 
 /*hide traditional tabs on mobile*/
-@media (max-width: 970px) {
+@media (max-width: 1120px) {
   .App-header {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 44px;
@@ -217,5 +217,14 @@ div.scrollmenu a:hover {
 
   .App-header .nav-tablist {
     display: none;
+  }
+}
+
+/* Between the mobile menu and full width, tighten the tabs so they all fit. */
+@media (min-width: 1121px) and (max-width: 1300px) {
+  .nav-tablist .tab:not(.home) a {
+    padding-left: 7px;
+    padding-right: 7px;
+    font-size: 1rem;
   }
 }

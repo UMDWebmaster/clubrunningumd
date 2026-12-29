@@ -76,6 +76,8 @@ REACT_APP_FIREBASE_APP_ID=
 REACT_APP_FIREBASE_MEASUREMENT_ID=
 ```
 
+The blog also needs `FIREBASE_SERVICE_ACCOUNT` on the server. See [`docs/blog.md`](docs/blog.md).
+
 The Realtime Database URL is hard-coded in `src/firebaseConfig.js`. The Google Calendar API key is hard-coded in `src/pages/Home.js`.
 
 ## Common tasks (cheat sheet)
@@ -90,6 +92,7 @@ The Realtime Database URL is hard-coded in `src/firebaseConfig.js`. The Google C
 | Add a season's training plan | `seasons` array at the top of `src/pages/Workouts.js` |
 | Add a photo album link | `/private` on localhost (writes to Firebase) |
 | Change Home hero text | Firestore `siteContent/home`, or defaults in `src/cms/contentDefaults.js` |
+| Write a blog post or change someone's role | `/blog/studio` on the live site ([guide](docs/blog.md)) |
 | Add a nav link | `src/components/Header.js` (desktop **and** mobile lists) |
 | Add a new page | New file in `src/pages/` + `<Route>` in `src/App.js` |
 | Update Terrapin / Old Bay invite info | `src/pages/HomeMeet.js` / `src/pages/XCHomeMeet.js` |
@@ -112,5 +115,5 @@ The Realtime Database URL is hard-coded in `src/firebaseConfig.js`. The Google C
 ## Notes from previous webmaster(s)
 
 - In case things go wrong please contact @holland-cw3 for the backup of the website.
-- Blog is currently hosted by Evan Masiello.
+- The blog used to be a WordPress site hosted by Evan Masiello. It now lives here: see [`docs/blog.md`](docs/blog.md).
 - `src/components/BioCard.js` is marked "DO NOT EDIT"; the officer data template in `src/data/officers.js` (variable names, object shape) should also stay as-is.

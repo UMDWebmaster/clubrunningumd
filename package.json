@@ -17,11 +17,13 @@
     "@testing-library/user-event": "^14.4.3",
     "@tinymce/tinymce-react": "^5.1.1",
     "axios": "^1.7.9",
+    "bcryptjs": "^3.0.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "dompurify": "^3.2.3",
     "dotenv": "^16.4.5",
     "firebase": "^10.13.0",
+    "firebase-admin": "^13.10.0",
     "formik": "^2.4.6",
     "framer-motion": "^12.23.12",
     "fs": "^0.0.1-security",
@@ -53,7 +55,9 @@
     "dev": "concurrently \"npm start\" \"npm run start-server\"",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "emulators": "npx firebase-tools@14 emulators:start --project demo-clubrunning",
+    "test:rules": "npx firebase-tools@14 emulators:exec --only firestore --project demo-clubrunning \"node --test tests/firestore.rules.test.js\""
   },
   "eslintConfig": {
     "extends": [
@@ -74,6 +78,7 @@
     ]
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^3.0.4",
     "@types/node": "^18.19.31",
     "@types/react": "^18.2.69",
     "@types/react-dom": "^18.2.22",

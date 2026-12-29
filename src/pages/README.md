@@ -37,10 +37,11 @@ Edit the JSX or the constants at the top of the file.
 ### Blog (Firestore, see [`src/blog/`](../blog/README.md))
 | File | Route | Role |
 | --- | --- | --- |
-| `Blog.js` | `/blog` | Editor. Firebase email/password sign-in (`useFirebaseAuth`), Quill rich-text editor, draft/publish, plus a profile editor. |
-| `BlogFeed.js` | `/blog_feed` | Lists published posts (`fetchPublishedPosts`). |
-| `Article.js` | `/article/:slug` | Single post, by slug then by id. HTML sanitized with DOMPurify. |
-| `ProfilePage.js` | `/profiles/:slug` | Runner profile and their recent posts. |
+| `BlogFeed.js` | `/blog` | Published posts, with search, year and tag filters. `/blog_feed` redirects here. |
+| `Article.js` | `/article/:slug` | Single post and its comments, by slug then by id (draft previews). HTML sanitized with DOMPurify. |
+| `BlogStudio.js` | `/blog/studio` | Post editor, profile editor and, for admins, roles. |
+| `Login.js` | `/login` | Sign in, register, reset password, account settings. |
+| `ProfilePage.js` | `/profiles/:slug` | Runner profile and their posts. |
 
 ## Conventions
 - Images are imported from `../Pictures/` (bundled), not referenced by URL.

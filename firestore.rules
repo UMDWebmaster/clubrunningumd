@@ -1,0 +1,123 @@
+rules_version = '2';
+
+// Roles live in users/{uid}.role and match WordPress's:
+//   member       comment
+//   contributor  + write drafts (someone else publishes them)
+//   author       + publish and manage their own posts
+//   editor       + manage everyone's posts and comments
+//   admin        + change roles and site content
+//
+// legacyUsers (old WordPress password hashes) and loginAttempts are not listed, so
+// browsers can never read or write them. Only the /api functions can.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function account() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    function hasRole(roles) {
+      return signedIn() && account().role in roles;
+    }
+    function isAdmin() {
+      return hasRole(['admin']);
+    }
+    function isEditor() {
+      return hasRole(['editor', 'admin']);
+    }
+    function canPublish() {
+      return hasRole(['author', 'editor', 'admin']);
+    }
+    function canDraft() {
+      return hasRole(['contributor', 'author', 'editor', 'admin']);
+    }
+    function validName(name) {
+      return name is string && name.size() > 0 && name.size() <= 80;
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['displayName', 'role', 'createdAt'])
+        && request.resource.data.role == 'member'
+        && request.resource.data.createdAt == request.time
+        && validName(request.resource.data.displayName);
+      allow update: if signedIn() && (
+        (request.auth.uid == uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName'])
+          && validName(request.resource.data.displayName))
+        || (isAdmin()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role'])
+          && request.resource.data.role in ['member', 'contributor', 'author', 'editor', 'admin'])
+      );
+    }
+
+    match /posts/{postId} {
+      function validPost() {
+        let post = request.resource.data;
+        return post.title is string && post.title.size() > 0 && post.title.size() <= 300
+          && post.slug is string && post.slug.size() > 0 && post.slug.size() <= 300
+          && post.content is string
+          && post.tags is list && post.tags.size() <= 30
+          && post.status in ['draft', 'published']
+          && (post.status == 'draft' || canPublish());
+      }
+      function ownsPost() {
+        return signedIn() && resource.data.authorId == request.auth.uid
+          && (canPublish() || (canDraft() && resource.data.status == 'draft'));
+      }
+
+      allow read: if resource.data.status == 'published'
+        || (signedIn() && resource.data.authorId == request.auth.uid)
+        || isEditor();
+      allow create: if canDraft()
+        && request.resource.data.authorId == request.auth.uid
+        && validPost();
+      allow update: if (isEditor() || ownsPost())
+        && request.resource.data.authorId == resource.data.authorId
+        && validPost();
+      allow delete: if isEditor() || ownsPost();
+    }
+
+    match /comments/{commentId} {
+      function post(id) {
+        return get(/databases/$(database)/documents/posts/$(id)).data;
+      }
+
+      allow read: if true;
+      allow create: if signedIn()
+        && request.auth.token.email_verified == true
+        && request.resource.data.keys().hasOnly(['postId', 'parentId', 'authorId', 'authorName', 'content', 'createdAt'])
+        && request.resource.data.authorId == request.auth.uid
+        && request.resource.data.authorName == account().displayName
+        && request.resource.data.content is string
+        && request.resource.data.content.size() > 0
+        && request.resource.data.content.size() <= 5000
+        && request.resource.data.createdAt == request.time
+        && post(request.resource.data.postId).status == 'published'
+        && (request.resource.data.parentId == null
+          || get(/databases/$(database)/documents/comments/$(request.resource.data.parentId)).data.postId == request.resource.data.postId);
+      allow delete: if signedIn() && (
+        resource.data.authorId == request.auth.uid
+        || isEditor()
+        || (canPublish() && post(resource.data.postId).authorId == request.auth.uid)
+      );
+    }
+
+    match /profiles/{profileId} {
+      allow read: if true;
+      allow create: if canDraft() && request.resource.data.uid == request.auth.uid;
+      allow update: if canDraft()
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == request.auth.uid;
+      allow delete: if isAdmin();
+    }
+
+    // Home page text. See src/cms.
+    match /siteContent/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}

@@ -8,7 +8,7 @@ function Header() {
   const location = useLocation();
 
   // State variables for mobile view and hamburger menu
-  const [isMobileView, setIsMobileView] = useState(() => window.innerWidth <= 970);
+  const [isMobileView, setIsMobileView] = useState(() => window.innerWidth <= 1120);
   const [isHamburgerOpen, setIsHamburgerOpen] = useState(false);
 
   useEffect(() => {
@@ -28,7 +28,7 @@ function Header() {
 
     // Check if the view is on mobile by checking window width
     const handleResize = () => {
-      setIsMobileView(window.innerWidth <= 970);
+      setIsMobileView(window.innerWidth <= 1120);
     };
     window.addEventListener("resize", handleResize);
     handleResize();
@@ -132,6 +132,9 @@ function Header() {
             </ul>
           </Tab>
           <Tab className="tab">
+            <a href="/blog">Blog</a>
+          </Tab>
+          <Tab className="tab">
             <a href="https://umdclubrunningfundraising.lovable.app/">
               Fundraising
             </a>
@@ -174,6 +177,7 @@ function Header() {
             <a href="/about">Officers</a>
             <a href="/Photos">Photos</a>
             <a href="/Emails">Newsletters</a>
+            <a href="/blog">Blog</a>
             <a href="https://umdclubrunningfundraising.lovable.app/">
               Fundraising
             </a>

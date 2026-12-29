@@ -27,6 +27,25 @@ export type BlogPostDraft = Partial<Omit<BlogPost, "id">> & {
   id?: string;
 };
 
+export type Role = "member" | "contributor" | "author" | "editor" | "admin";
+
+/** users/{uid}. Private; `role` can only be changed by an admin. */
+export interface Account {
+  uid: string;
+  displayName: string;
+  role: Role;
+}
+
+export interface BlogComment {
+  id: string;
+  postId: string;
+  parentId: string | null;
+  authorId: string | null;
+  authorName: string;
+  content: string;
+  createdAt: Timestamp | null;
+}
+
 export interface Profile {
   id: string;
   uid: string;
@@ -128,9 +147,11 @@ export const profileConverter: FirestoreDataConverter<Profile> = {
 
 export const createSlug = (text: string) =>
   text
+    .normalize("NFD") // "é" becomes "e" plus an accent, and the accent is dropped below.
     .toLowerCase()
     .trim()
     .replace(/[^a-z0-9\s-]/g, "")
     .replace(/\s+/g, "-")
     .replace(/-+/g, "-")
-    .slice(0, 80);
+    .slice(0, 80)
+    .replace(/^-|-$/g, "");
