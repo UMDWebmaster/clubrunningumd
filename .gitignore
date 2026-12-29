@@ -22,3 +22,9 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# firebase emulators and blog migration
+*-debug.log
+/scripts/blog/node_modules
+wp-users*.json
+*service-account*.json

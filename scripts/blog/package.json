@@ -1,0 +1,9 @@
+{
+  "name": "blog-migration-tools",
+  "private": true,
+  "description": "Only needed to re-run export-wordpress.js. The site build does not use this package.",
+  "dependencies": {
+    "jsdom": "^24.1.3",
+    "sharp": "^0.33.5"
+  }
+}

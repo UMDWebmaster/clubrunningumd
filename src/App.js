@@ -16,9 +16,10 @@ import SignUp from "./pages/SignUp";
 import EmailArchive from "./pages/EmailArchive";
 import PrivatePage from "./internalTools/photoUpload";
 import NewMemberInfo from "./pages/NewMemberInfo";
-import Blog from "./pages/Blog";
+import BlogStudio from "./pages/BlogStudio";
 import Feed from "./pages/BlogFeed";
 import Article from "./pages/Article";
+import Login from "./pages/Login";
 import Calendar from "./pages/Calendar";
 import XCHomeMeet from "./pages/XCHomeMeet";
 import ProfilePage from "./pages/ProfilePage";
@@ -75,9 +76,11 @@ function App() {
         {/* Email Archive page */}
         <Route path="/routes" element={<Paths />} /> {/* Routes page */}
         <Route path="/*" element={<Home />} /> {/* Join Us page */}
-        {/* {Blog Editor page} */}
-      <Route path="/blog" element={<Blog/>}/>
-      <Route path="/blog_feed" element={<Feed/>}/>
+        {/* Blog */}
+      <Route path="/blog" element={<Feed/>}/>
+      <Route path="/blog_feed" element={<Navigate to="/blog" replace />}/>
+      <Route path="/blog/studio" element={<BlogStudio/>}/>
+      <Route path="/login" element={<Login/>}/>
       <Route path="/article/:slug" element={<Article/>}/>
       <Route path="/profiles/:slug" element={<ProfilePage />} />
 
