@@ -93,13 +93,7 @@ By default, accounts that never posted or commented are skipped, since most are 
 
 ## Switching over
 
-If anything was posted on WordPress after the export, refresh it first:
-
-```bash
-cd scripts/blog && npm install && node export-wordpress.js
-```
-
-Commit the result, deploy it and run the import again. Then redirect the old links by adding this at the **top** of `clubrunning/.htaccess` on the WordPress host:
+The export was taken on December 29, 2026. If anything has been posted on WordPress since, ask the WordPress owner for a fresh one, deploy it and run the import again. Then redirect the old links by adding this at the **top** of `clubrunning/.htaccess` on the WordPress host:
 
 ```apache
 RewriteEngine On
@@ -142,7 +136,7 @@ FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:909
   GCLOUD_PROJECT=demo-clubrunning node scripts/blog/import-to-firebase.js
 ```
 
-- `npm run test:blog` tests the security rules, WordPress password checks and login. Run it after changing `firestore.rules` or `api/`.
+- `npm run test:rules` tests the security rules. Run it after changing `firestore.rules`: a mistake there can expose private data without anything looking broken.
 - `npm start` doesn't serve `api/`, so WordPress logins only work on Vercel or with `npx vercel dev`.
 - With the emulators, pages sometimes stay on "Loading". Close other tabs or reload. The emulators only support HTTP/1.1, where browsers allow 6 connections at a time; live Firestore uses HTTP/2 and isn't affected.
 

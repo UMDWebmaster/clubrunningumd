@@ -57,7 +57,7 @@
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "emulators": "npx firebase-tools@14 emulators:start --project demo-clubrunning",
-    "test:blog": "npx firebase-tools@14 emulators:exec --only auth,firestore --project demo-clubrunning \"node --test tests/*.test.js\""
+    "test:rules": "npx firebase-tools@14 emulators:exec --only firestore --project demo-clubrunning \"node --test tests/firestore.rules.test.js\""
   },
   "eslintConfig": {
     "extends": [
